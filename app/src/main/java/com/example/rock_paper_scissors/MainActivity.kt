@@ -139,48 +139,50 @@ fun RpsGame() {
             )
 
             Spacer(
-                // TODO: Add some vertical space between the choices display and the buttons
-                //       (for example, a fixed height).
-                modifier = Modifier
+                modifier = Modifier.height(16.dp) //Add some vertical space between the choices display and the buttons
             )
 
             // Buttons for Rock / Paper / Scissors
             ChoiceButtons(
                 onChoiceSelected = { choice ->
-                    // TODO: When a button is clicked:
-                    //       • Use handlePlayerChoice to calculate a new RpsState
-                    //         based on the current state and the chosen value.
-                    //       • Store that new RpsState back into your "state" variable.
+                    state = handlePlayerChoice(state, choice)
                 }
             )
 
             Spacer(
-                // TODO: Add more vertical space between the buttons and the scoreboard.
-                modifier = Modifier
+                modifier = Modifier.height(16.dp) //  Add some vertical space between the choices display and the buttons
+            )
+
+            // Buttons for Rock / Paper / Scissors
+            ChoiceButtons(
+                onChoiceSelected = { choice ->
+                    state = handlePlayerChoice(state, choice)
+                }
+            )
+
+            Spacer(
+
+                modifier = Modifier.height(16.dp)  //  Add more vertical space between the buttons and the scoreboard.
             )
 
             // Scoreboard
             ScoreBoard(
-                playerScore = state.playerScore, // Pass the player's score from the state.
-                computerScore = state.computerScore // Pass the computer's score from the state.
-
+                playerScore = state.playerScore, //  Pass the player's score from the state.
+                computerScore = state.computerScore // //  Pass the computer's score from the state.
             )
 
             Spacer(
-                // TODO: Add a small vertical gap before the reset button.
-                modifier = Modifier
+                modifier = Modifier.height(8.dp) // Add a small vertical gap before the reset button.
             )
 
             // Reset button
             Button(
                 onClick = {
-                    // TODO: Reset the game by assigning a brand new RpsState()
-                    //       to your "state" variable. This should clear scores
-                    //       and last-round information.
+                    state = RpsState() // Reset the game by assigning a brand new RpsState() to your "state" variable. This should clear scores and last-round information.
                 }
             ) {
                 Text(
-                    // TODO: Give this button a label, for example: "Reset Scores".
+                    text = "Reset Scores" // Give this button a label, for example: "Reset Scores".
                 )
             }
         }
@@ -192,26 +194,21 @@ fun LastChoicesDisplay(
     playerChoice: Choice?,
     computerChoice: Choice?
 ) {
-    // TODO: Build two strings using choiceLabel():
-    //       • playerText should look like: "You: " followed by the label for playerChoice.
-    //       • computerText should look like: "Computer: " followed by the label for computerChoice.
-    val playerText = ""   // TODO: Replace with the correct string using choiceLabel(playerChoice).
-    val computerText =
-        "" // TODO: Replace with the correct string using choiceLabel(computerChoice).
+    val playerText = "You: ${choiceLabel(playerChoice)}" //playerText should look like: "You: " followed by the label for playerChoice.
+    val computerText = "Computer: ${choiceLabel(computerChoice)}" //computerText should look like: "Computer: " followed by the label for computerChoice.
 
     Column(
-        // TODO: Keep both texts centered horizontally inside this Column.
+        horizontalAlignment = Alignment.CenterHorizontally // Keep both texts centered horizontally inside this Column.
     ) {
         Text(
-            text = playerText, //  Display playerText here.
-            color = Color.White, //  Use a white text color.
-            fontSize = 16.sp //  Use a reasonable font size (around 16.sp).
+            text = playerText, //  Display playerText here
+            color = Color.White, // Use a white text color.
+            fontSize = 16.sp //Use a reasonable font size (around 16.sp).
         )
         Text(
-            text = computerText, //Display computerText here.
+            text = computerText, //  Display computerText here.
             color = Color.White, //  Use a white text color.
-            fontSize = 16.sp // Use a similar font size to the one above.
-
+            fontSize = 16.sp //  Use a similar font size to the one above.
         )
     }
 }
@@ -221,45 +218,41 @@ fun ChoiceButtons(
     onChoiceSelected: (Choice) -> Unit
 ) {
     Column(
-        // TODO: Center the Row of buttons horizontally.
+        horizontalAlignment = Alignment.CenterHorizontally // Center the Row of buttons horizontally.
     ) {
         Row(
-            // TODO: Add some horizontal spacing between the three buttons
-            //       using an appropriate Arrangement value.
+            horizontalArrangement = Arrangement.spacedBy(8.dp) //Add some horizontal spacing between the three buttons
         ) {
             // Rock button
             Button(
                 onClick = {
-                    // TODO: When this button is tapped, call onChoiceSelected
-                    //       with the ROCK value.
+                    onChoiceSelected(Choice.ROCK) //When this button is tapped, call onChoiceSelected
                 }
             ) {
                 Text(
-                    // TODO: Give this button a label, e.g. "🪨 Rock".
+                    text = "🪨 Rock" //Give this button a label, e.g. "🪨 Rock".
                 )
             }
 
             // Paper button
             Button(
                 onClick = {
-                    // TODO: When this button is tapped, call onChoiceSelected
-                    //       with the PAPER value.
+                    onChoiceSelected(Choice.PAPER) //  When this button is tapped, call onChoiceSelected
                 }
             ) {
                 Text(
-                    // TODO: Give this button a label, e.g. "📄 Paper".
+                    text = "📄 Paper" //Give this button a label, e.g. "📄 Paper".
                 )
             }
 
             // Scissors button
             Button(
                 onClick = {
-                    // TODO: When this button is tapped, call onChoiceSelected
-                    //       with the SCISSORS value.
+                    onChoiceSelected(Choice.SCISSORS) // When this button is tapped, call onChoiceSelected
                 }
             ) {
                 Text(
-                    // TODO: Give this button a label, e.g. "✂️ Scissors".
+                    text = "✂️ Scissors" //  Give this button a label, e.g. "✂️ Scissors".
                 )
             }
         }
@@ -272,22 +265,25 @@ fun ScoreBoard(
     computerScore: Int
 ) {
     Row(
-        // TODO: Add a little top padding above the scores so they don’t touch
-        //       the elements above them.
-        modifier = Modifier,
-        // TODO: Add horizontal spacing between the “player” column and “computer” column.
+        modifier = Modifier
+            .padding(top = 12.dp)
+            .fillMaxWidth(), // Add a little top padding above the scores so they don’t touch
+
+        horizontalArrangement = Arrangement.SpaceEvenly //  Add horizontal spacing between the “player” column and “computer” column.
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                // TODO: Label this column, e.g. "Your Score".
-                // TODO: Use white text with a smaller size (around 16.sp).
+                text = "Your Score", // Label this column, e.g. "Your Score".
+                color = Color.White, // Use white text with a smaller size (around 16.sp).
+                fontSize = 16.sp
             )
             Text(
-                // TODO: Display the player's score value here (convert playerScore to a String).
-                // TODO: Use white text with a larger size (around 22.sp).
-                // TODO: Use a bold font weight to emphasize the score.
+                text = playerScore.toString(), //  Display the player's score value here (convert playerScore to a String)
+                color = Color.White, //  Use white text with a larger size (around 22.sp).
+                fontSize = 22.sp, // Use a bold font weight to emphasize the score.
+                fontWeight = FontWeight.Bold
             )
         }
 
@@ -295,13 +291,15 @@ fun ScoreBoard(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                // TODO: Label this column, e.g. "Computer Score".
-                // TODO: Use white text with a smaller size (around 16.sp).
+                text = "Computer Score", //Label this column, e.g. "Computer Score".
+                color = Color.White, // Use white text with a smaller size (around 16.sp).
+                fontSize = 16.sp
             )
             Text(
-                // TODO: Display the computer's score value here (convert computerScore to a String).
-                // TODO: Use white text with a larger size (around 22.sp).
-                // TODO: Use a bold font weight here as well.
+                text = computerScore.toString(), // Display the computer's score value here (convert computerScore to a String).
+                color = Color.White, // Use white text with a larger size (around 22.sp).
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold // Use a bold font weight here as well
             )
         }
     }
@@ -318,33 +316,46 @@ fun choiceLabel(choice: Choice?): String =
 
 // --- Game Logic ---
 
-/**
- * Main entry point for a player's move:
- * - oldState is the current game state.
- * - playerChoice is what the human just selected.
- *
- * TODO: Implement the round flow:
- *   • Generate the computer's move by calling randomComputerChoice().
- *   • Determine who won by calling determineRoundResult(playerChoice, computerChoice).
- *   • Start from oldState and compute updated scores:
- *       - If the player wins, increase the player's score by 1.
- *       - If the computer wins, increase the computer's score by 1.
- *       - If it's a draw, leave both scores as they are.
- *   • Return a NEW RpsState based on oldState, but with:
- *       - updated scores
- *       - lastPlayerChoice set to playerChoice
- *       - lastComputerChoice set to the computer's choice
- *       - lastResult set to the result of the round
- */
+
 fun handlePlayerChoice(oldState: RpsState, playerChoice: Choice): RpsState {
-    // TODO: Replace this placeholder implementation with your full logic.
-    //       For now, the state is unchanged so the app compiles.
-    return oldState
+    val computerChoice = randomComputerChoice()
+    val result = determineRoundResult(playerChoice, computerChoice)
+
+    var newPlayerScore = oldState.playerScore
+    var newComputerScore = oldState.computerScore
+
+    when (result) {
+        RoundResult.PLAYER_WIN -> newPlayerScore += 1
+        RoundResult.COMPUTER_WIN -> newComputerScore += 1
+        RoundResult.DRAW -> {
+            /* no score change */
+        }
+        null -> { /* won't happen, keep scores */ }
+    }
+
+    return oldState.copy(
+        playerScore = newPlayerScore,
+        computerScore = newComputerScore,
+        lastPlayerChoice = playerChoice,
+        lastComputerChoice = computerChoice,
+        lastResult = result
+    )
 }
 
-/**
- * Returns a random choice for the computer.
- *
- * TODO: Implement this function so it randomly returns ROCK, PAPER, or SCISSORS.
- *       A common approach is:
- *         • Get all possible va*
+
+
+fun randomComputerChoice(): Choice {
+    val values = Choice.values()
+    return values[Random.nextInt(values.size)] //Get all possible values and pick one by index with Random.nextInt(...)
+}
+
+
+fun determineRoundResult(player: Choice, computer: Choice): RoundResult {
+    if (player == computer) return RoundResult.DRAW
+
+    return when (player) {
+        Choice.ROCK -> if (computer == Choice.SCISSORS) RoundResult.PLAYER_WIN else RoundResult.COMPUTER_WIN
+        Choice.PAPER -> if (computer == Choice.ROCK) RoundResult.PLAYER_WIN else RoundResult.COMPUTER_WIN
+        Choice.SCISSORS -> if (computer == Choice.PAPER) RoundResult.PLAYER_WIN else RoundResult.COMPUTER_WIN
+    }
+}
